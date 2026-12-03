@@ -27,7 +27,7 @@ function pickLine(): string {
     "The chef's special is whatever didn't sell on Tuesday, renamed and priced like it's a decision you made.",
     "You always take the last bite of someone else's dessert to prove you're not the one who ate it.",
     "Splitting the bill isn't generosity, it's a receipt for every opinion you've been swallowing all night.",
-    "The waiter knows your order by heart because you've corrected him on it four times this month.",
+    "The waiter knows your order by heart because you've corrected him four times this month — he's not a server, he's a hostage with a notepad.",
   ];
   const idx = Math.floor(Math.random() * candidates.length);
   return candidates[idx];
