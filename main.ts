@@ -36,3 +36,4 @@ function pickLine(): string {
 const line = pickLine();
 writeOutput("line.txt", line);
 console.log(line);
+// revised in build pass 2: tightened output
