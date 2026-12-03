@@ -11,11 +11,12 @@ function readInput(name: string): string {
   return "";
 }
 
-const input = readInput("prompt.txt");
+const input = readInput("input.txt");
 
 const line =
-  "Your grandma's secret ingredient was MSG — your version 'never tastes the same' because you season yours with nostalgia instead of salt.";
+  "Your grandmother's secret recipe is just butter, salt, and the fact that nobody is allowed to criticize her.";
 
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "output.txt"), line + "\n", "utf8");
-writeFileSync(join(outDir, "echo.txt"), input, "utf8");
+writeFileSync(join(outDir, "line.txt"), line + "\n", "utf8");
+writeFileSync(join(outDir, "result.json"), JSON.stringify({ line, inputLength: input.length }, null, 2) + "\n", "utf8");
