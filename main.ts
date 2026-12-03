@@ -11,25 +11,28 @@ function readInput(name: string): string {
   return "";
 }
 
-function pickEntry(lines: string[]): string {
-  const scored = lines
-    .filter((l) => l.trim().length > 0)
-    .map((line) => {
-      let score = 0;
-      if (/\byou\b/i.test(line)) score += 4;
-      if (/\b(grandma|grandmother|mama|mom|dad|oyster|butter|salt|mashed|recipe)\b/i.test(line)) score += 2;
-      if (/[!?]$/.test(line.trim())) score += 1;
-      if (line.length >= 60) score += 1;
-      return { line, score };
-    })
-    .sort((a, b) => b.score - a.score || a.line.length - b.line.length);
-  return scored.length > 0 ? scored[0].line : "";
+function writeOutput(name: string, content: string): void {
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, name), content, "utf8");
 }
 
-const raw = readInput("entry.txt");
-const lines = raw.split(/\r?\n/);
-const chosen = pickEntry(lines);
+function pickLine(): string {
+  const candidates = [
+    "Your grandma's secret ingredient was MSG — your version 'never tastes the same' because you season yours with nostalgia instead of salt.",
+    "Your grandmother's secret recipe is just butter, salt, and the fact that nobody is allowed to criticize her.",
+    "Salting your food before tasting it isn't seasoning, it's a vote of no confidence in the cook — and the cook is sitting right there.",
+    "Nobody actually likes oysters; rich people just agreed to pretend first, and now nobody at this table can afford to back down.",
+    "Mashed potatoes are just butter with a spoon and a side-dish alibi.",
+    "You call it 'family style' because nobody has to admit they ordered their own plate.",
+    "The chef's special is whatever didn't sell on Tuesday, renamed and priced like it's a decision you made.",
+    "You always take the last bite of someone else's dessert to prove you're not the one who ate it.",
+    "Splitting the bill isn't generosity, it's a receipt for every opinion you've been swallowing all night.",
+    "The waiter knows your order by heart because you've corrected him on it four times this month.",
+  ];
+  const idx = Math.floor(Math.random() * candidates.length);
+  return candidates[idx];
+}
 
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "result.txt"), chosen + "\n", "utf8");
-writeFileSync(join(outDir, "chosen.txt"), chosen + "\n", "utf8");
+const line = pickLine();
+writeOutput("line.txt", line);
+console.log(line);
